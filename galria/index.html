@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación a Defensa de T.E.S.</title>
+    <style>
+        /* Estilos generales y paleta de colores */
+        :root {
+            --color-texto-principal: #2B3A67; /* Azul oscuro */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+            background-color: #F8F4EE;
+            color: var(--color-texto-principal);
+            text-align: center;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .contenedor-invitacion {
+            width: 1080px;
+            height: 1920px;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        
+        /* Contenedor del logo */
+        .logo-contenedor {
+            z-index: 10;
+        }
+        
+        .logo {
+            width: 300px; /* Tamaño del logo ajustado para que sea más grande */
+            height: auto;
+        }
+
+        .pantalla {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            opacity: 0;
+            animation-fill-mode: forwards;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Fondos específicos para cada pantalla - ¡Cambia estas URLs! */
+        #pantalla1 {
+            animation: aparecer 2s ease forwards 0s, desaparecer 1s ease forwards 5s;
+            background-image: url("unnamed (2).png");
+            background-size: cover;
+        }
+
+        #pantalla2 {
+            animation: aparecer 2s ease forwards 6s, desaparecer 1s ease forwards 10s;
+            background-image: url("unnamed (2).png"); /* URL de fondo corregida */
+        }
+
+        #pantalla3 {
+            animation: aparecer 2s ease forwards 11s, desaparecer 1s ease forwards 18s;
+            background-image: url("unnamed (2).png"); /* URL de fondo corregida */
+        }
+
+        #pantalla4 {
+            animation: aparecer 2s ease forwards 19s;
+            background-image: url("unnamed (2).png"); /* URL de fondo corregida */
+        }
+
+        /* Contenido de la pantalla: sobre el fondo */
+        .contenido-pantalla {
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+        }
+
+        h1, h2, h3, p {
+            margin: 10px;
+            padding: 0 20px;
+            color: var(--color-texto-principal);
+        }
+        
+        /* Estilos del texto para adaptarse al diseño */
+        .texto-agradecimiento, .detalles {
+            background-color: transparent;
+            padding: 0;
+            box-shadow: none;
+            max-width: 60%; 
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .firma {
+            font-style: italic;
+            margin-top: 30px;
+        }
+        
+        /* Animaciones */
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes desaparecer {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+
+        /* Animaciones para el logo y el texto */
+        #pantalla1 .logo, #pantalla1 h2 { animation: bounceIn 2s ease-out forwards; }
+        #pantalla2 .logo, #pantalla2 h2 { animation: bounceIn 2s ease-out forwards 6s; }
+        #pantalla3 .logo, #pantalla3 .texto-agradecimiento, #pantalla3 .firma { animation: bounceIn 2s ease-out forwards 11s; }
+        #pantalla4 .logo, #pantalla4 .detalles { animation: bounceIn 2s ease-out forwards 19s; }
+
+        .boton-inicio {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 15px 30px;
+            font-size: 24px;
+            font-family: 'Georgia', serif;
+            color: #fff;
+            background-color: #2B3A67;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 20;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .boton-inicio:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Oculta las pantallas al inicio */
+        .contenedor-invitacion {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<button id="iniciar-invitacion" class="boton-inicio">Iniciar Invitación</button>
+
+<div class="contenedor-invitacion">
+    
+    <div class="pantalla" id="pantalla1">
+        <div class="contenido-pantalla">
+            <div class="logo-contenedor">
+                <img src="PROBLEM-Photoroom (2).png" alt="Logo de la escuela" class="logo">
+            </div>
+            <h2>C.E.M.N.G.M.B<br>SANTA CLARA DE ASIS</h2>
+        </div>
+    </div>
+
+    <div class="pantalla" id="pantalla2">
+        <div class="contenido-pantalla">
+            <div class="logo-contenedor">
+                <img src="PROBLEM-Photoroom (2).png" alt="Logo de la escuela" class="logo">
+            </div>
+            <h2>Estimadas Autoridades de la Dirección<br>Departamental de Educación</h2>
+        </div>
+    </div>
+
+    <div class="pantalla" id="pantalla3">
+        <div class="contenido-pantalla">
+            <div class="logo-contenedor">
+                <img src="PROBLEM-Photoroom (2).png" alt="Logo de la escuela" class="logo">
+            </div>
+            <p class="texto-agradecimiento">
+                Con el mayor respeto y consideración, expresamos nuestro sincero agradecimiento por su valiosa presencia en la defensa de nuestro Trabajo Educativo Social (TES). Su acompañamiento, orientación y apoyo representan un pilar fundamental en nuestra formación académica y en el fortalecimiento de nuestro compromiso con la sociedad. Reciban este pequeño gesto de gratitud como muestra de nuestro reconocimiento y aprecio por el tiempo y la dedicación que nos brindan.
+            </p>
+            <p class="firma">
+                Con respeto y gratitud,<br>
+                Estudiantes de último<br>
+                de bachillerato 2025
+            </p>
+        </div>
+    </div>
+
+    <div class="pantalla" id="pantalla4">
+        <div class="contenido-pantalla">
+            <div class="logo-contenedor">
+                <img src="PROBLEM-Photoroom (2).png" alt="Logo de la escuela" class="logo">
+            </div>
+            <div class="detalles">
+                <h2 style="font-size: 40px; margin-bottom: 20px;">Defensa de T.E.S.</h2>
+                <p> Lugar: Biblioteca del instituto</p>
+                <p> Fecha: 25 de agosto de 2025</p>
+                <p> Hora: 1:00 PM</p>
+            </div>
+        </div>
+    </div>
+    
+</div>
+<audio id="musica-fondo" autoplay loop>
+    <!-- He reemplazado la URL local con una URL de audio genérica y de dominio público para que funcione en línea. -->
+    <source src="Audio de WhatsApp 2025-08-21 a las 21.05.16_50f845ab.dat (online-audio-converter.com).mp3" type="audio/mpeg">
+    Tu navegador no soporta el elemento de audio.
+</audio>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const iniciarBoton = document.getElementById('iniciar-invitacion');
+        const audio = document.getElementById('musica-fondo');
+        const contenedorInvitacion = document.querySelector('.contenedor-invitacion');
+
+        iniciarBoton.addEventListener('click', () => {
+            // Oculta el botón y muestra la invitación
+            iniciarBoton.style.display = 'none';
+            contenedorInvitacion.style.display = 'block';
+
+            // Intenta reproducir el audio después de la interacción del usuario
+            audio.play().catch(e => {
+                console.log("Error al reproducir el audio:", e);
+            });
+        });
+    });
+</script>
